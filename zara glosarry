@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>ZARA GLOSSARY</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 20px; }
+#search { margin-bottom: 20px; padding: 5px; width: 300px; }
+.term { margin: 5px 0; }
+#adminPanel { display: none; margin-top: 20px; padding: 10px; border: 1px solid #ccc; }
+input, textarea { margin: 5px 0; padding: 5px; width: 300px; }
+button { padding: 5px 10px; margin-top: 5px; }
+</style>
+</head>
+<body>
+
+<h1>ZARA GLOSSARY</h1>
+
+<input type="text" id="search" placeholder="Terimi yazın...">
+<div id="results"></div>
+
+<h2>Alfabetik Terimler</h2>
+<div id="dictionary"></div>
+
+<h2>Admin Girişi</h2>
+<input type="password" id="adminPassword" placeholder="Şifre girin">
+<button id="loginBtn">Giriş</button>
+
+<div id="adminPanel">
+  <h3>Admin Paneli</h3>
+  <textarea id="newTerms" placeholder="Yeni terimleri ekleyin, her satıra 'Terim:Anlam' formatında yazın"></textarea><br>
+  <button id="addTermsBtn">Ekle</button>
+</div>
+
+<script>
+let terms = {
+  "Kalıp": "Bir iş parçasını oluşturmak için kullanılan model.",
+  "Kaynak": "Metalleri birleştirme işlemi.",
+  "Montaj": "Parçaların birleştirilmesi süreci.",
+  "Test": "Ürünün doğruluğunu kontrol etme işlemi."
+};
+
+const searchInput = document.getElementById("search");
+const resultsDiv = document.getElementById("results");
+const dictionaryDiv = document.getElementById("dictionary");
+const adminPanel = document.getElementById("adminPanel");
+const loginBtn = document.getElementById("loginBtn");
+const adminPassword = document.getElementById("adminPassword");
+const addTermsBtn = document.getElementById("addTermsBtn");
+const newTerms = document.getElementById("newTerms");
+const ADMIN_PASSWORD = "Umut2025";
+
+// Arama fonksiyonu
+searchInput.addEventListener("input", () => {
+  const query = searchInput.value.toLowerCase();
+  resultsDiv.innerHTML = "";
+  for (let term in terms) {
+    if (term.toLowerCase().includes(query)) {
+      resultsDiv.innerHTML += `<div class='term'><strong>${term}</strong>: ${terms[term]}</div>`;
+    }
+  }
+});
+
+// Alfabetik listeleme
+function updateDictionary() {
+  dictionaryDiv.innerHTML = "";
+  const sortedTerms = Object.keys(terms).sort();
+  for (let term of sortedTerms) {
+    dictionaryDiv.innerHTML += `<div class='term'><strong>${term}</strong>: ${terms[term]}</div>`;
+  }
+}
+updateDictionary();
+
+// Admin girişi
+loginBtn.addEventListener("click", () => {
+  if(adminPassword.value === ADMIN_PASSWORD) {
+    adminPanel.style.display = "block";
+    alert("Admin paneline giriş başarılı!");
+  } else {
+    alert("Şifre yanlış!");
+  }
+});
+
+// Çoklu terim ekleme
+addTermsBtn.addEventListener("click", () => {
+  const lines = newTerms.value.split('\n');
+  lines.forEach(line => {
+    const parts = line.split(':');
+    if(parts.length === 2){
+      const term = parts[0].trim();
+      const meaning = parts[1].trim();
+      if(term && meaning){
+        terms[term] = meaning;
+      }
+    }
+  });
+  newTerms.value = "";
+  updateDictionary();
+  alert("Terimler eklendi!");
+});
+</script>
+
+</body>
+</html>
